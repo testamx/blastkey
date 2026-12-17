@@ -127,12 +127,17 @@ function isRemote(input: string): boolean {
   return /^(https?:\/\/|git@|ssh:\/\/|git:\/\/)/.test(input);
 }
 
-function resolveTargets(inputs: string[], visibility: Parsed['visibility']): RepoTarget[] {
+function resolveTargets(
+  inputs: string[],
+  visibility: Parsed['visibility'],
+  full: boolean,
+): RepoTarget[] {
   const targets = inputs.length > 0 ? inputs : ['.'];
 
   return targets.map((input) => {
     if (isRemote(input)) {
-      const path = cloneRepo(input, false);
+      // a shallow clone has no history to scan, so clone in full when --history is requested
+      const path = cloneRepo(input, full);
 
       return { input, path, visibility, ephemeral: true };
     }
@@ -197,7 +202,7 @@ export async function run(argv: string[]): Promise<number> {
   let targets: RepoTarget[];
 
   try {
-    targets = resolveTargets(parsed.targets, parsed.visibility);
+    targets = resolveTargets(parsed.targets, parsed.visibility, parsed.history);
   } catch (err: any) {
     process.stderr.write(pc.red(err.message) + '\n');
     return 2;
