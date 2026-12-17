@@ -1,5 +1,6 @@
-import { rmSync } from 'node:fs';
+import { realpathSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import pc from 'picocolors';
 import { scanRepo, filterBySeverity } from './scan.js';
 import { renderText, renderJson } from './report.js';
@@ -187,7 +188,7 @@ export async function run(argv: string[]): Promise<number> {
   }
 
   if (parsed.version) {
-    process.stdout.write('blastkey 0.1.0\n');
+    process.stdout.write('blastkey 0.1.1\n');
     return 0;
   }
 
@@ -244,8 +245,20 @@ export async function run(argv: string[]): Promise<number> {
   return reported.length > 0 && !parsed.exitZero ? 1 : 0;
 }
 
-// Run when invoked as the CLI, not when imported by tests.
-if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
+/** True when this file is the program being run, following symlinks (npm global bins are symlinks). */
+function invokedDirectly(): boolean {
+  if (!process.argv[1]) {
+    return false;
+  }
+
+  try {
+    return realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+  } catch {
+    return false;
+  }
+}
+
+if (invokedDirectly()) {
   run(process.argv.slice(2)).then((code) => {
     process.exitCode = code;
   });

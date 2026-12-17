@@ -1,6 +1,6 @@
 {
   "name": "blastkey",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find leaked cloud credentials in your own repositories and rank them by how much damage they could do. The open-source blast-radius scanner.",
   "keywords": [
     "secrets",
@@ -24,6 +24,16 @@
     "url": "https://github.com/testamx/blastkey/issues"
   },
   "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "bin": {
     "blastkey": "dist/cli.js"
   },
