@@ -1,0 +1,59 @@
+{
+  "name": "blastkey",
+  "version": "0.1.0",
+  "description": "Find leaked cloud credentials in your own repositories and rank them by how much damage they could do. The open-source blast-radius scanner.",
+  "keywords": [
+    "secrets",
+    "secret-scanning",
+    "aws",
+    "azure",
+    "credentials",
+    "security",
+    "blast-radius",
+    "gitleaks",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "blastkey contributors",
+  "homepage": "https://github.com/testamx/blastkey#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/testamx/blastkey.git"
+  },
+  "bugs": {
+    "url": "https://github.com/testamx/blastkey/issues"
+  },
+  "type": "module",
+  "bin": {
+    "blastkey": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src test --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@aws-sdk/client-iam": "^3.600.0",
+    "@aws-sdk/client-sts": "^3.600.0",
+    "picocolors": "^1.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "eslint": "^8.57.0",
+    "tsup": "^8.1.0",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  }
+}

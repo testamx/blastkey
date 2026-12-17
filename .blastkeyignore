@@ -1,0 +1,2 @@
+# blastkey scans its own repo in CI. These files hold example/fake secrets on purpose.
+test/
